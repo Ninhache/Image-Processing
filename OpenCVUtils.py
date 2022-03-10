@@ -1,41 +1,32 @@
 import cv2 as cv
 import matplotlib.pyplot as plt
 
-tmpImage = cv.imread("./images/canvas.png", 0)
 
 def showImages(*images):
-    plt.figure("title")
+    plt.figure("Images...")
     
     nb_img = len(images)
-    nb_col = 4 if nb_img > 4 else nb_img
-    nb_row = nb_img // nb_col
+    nb_col = min(4, nb_img)
+    nb_row = ((nb_img-1) // nb_col)
 
-    index = 0
+    index = 1
 
-    print("nb colonne : ", nb_col)
-    print("nb ligne : ", nb_row)
+    for row in range(nb_row +1):
+        for col in range(nb_col):
 
-    '''
-    plt.figure("title")
-    
-    plt.subplot(1,1,1)
-    plt.imshow(image1)    
+            plt.subplot(nb_row+1,nb_col,index)
+            plt.imshow(images[index -1])
+            plt.axis("off")
+            index = index + 1
 
-    
-    '''
-    w = 10
-    h = 10
-    fig = plt.figure(figsize=(8, 8))
-    columns = 4
-    rows = 5
-    for i in range(1, columns*rows +1):
-        fig.add_subplot(rows, columns, i)
-        plt.imshow(images[i])
-        plt.show()
-            
+            if(index > nb_img):
+                break
+        if(index > nb_img):
+                break
 
     plt.show()
+    
 
 
 
-showImages(tmpImage, tmpImage, tmpImage)
+showImages(tmpImage,tmpImage2)
